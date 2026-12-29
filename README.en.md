@@ -2,6 +2,14 @@
 
 [中文](README.md) · [Album setup (中文)](ALBUM.md) · [API (中文)](ALBUM-API.md)
 
+I made this little corner of the internet with Estella. You can find it at [nagatoyukii.com](https://nagatoyukii.com).
+
+Come say hi!
+
+I’ll be sharing photos, little moments from my day, and the occasional blog post. There are a few Easter eggs hidden around the site, too.
+
+I’ll keep adding more features (if I don’t get too lazy).
+
 Open `index.html` for a static tour. Click the record to import local music, browse the journal while a track plays, or tap the tree in Album to read a sample note. The frontend uses plain HTML, CSS and JavaScript.
 
 ## Run with photo uploads
@@ -38,3 +46,9 @@ python -m pytest -q album_backend/tests
 The code, documentation and sample illustrations in this repository are available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software.
 
 This license does not cover personal posts from the live site, guest submissions, or music and photos you import. Third-party dependencies retain their own licenses.
+
+---
+
+> *May you find a song each winter that you can’t quite bring yourself to skip.*
+>
+> — Estella
