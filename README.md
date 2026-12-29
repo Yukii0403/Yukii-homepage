@@ -1,8 +1,12 @@
 # Yukii's homepage
-和Estella一起做的个人网站[nagatoyukii.com](https://nagatoyukii.com)
-欢迎来玩呀
-会发一些照片、日常还有Blog，还有一些小彩蛋哦
-以后会加越来越多的功能的(如果我没有那么懒的话)
+和Estella一起做的个人网站[nagatoyukii.com](https://nagatoyukii.com)  
+
+欢迎来玩呀  
+
+会发一些照片、日常还有Blog，还有一些小彩蛋哦  
+
+以后会加越来越多的功能的(如果我没有那么懒的话)  
+
 ## 许可证
 
 本仓库的代码、文档和随附的示例插图采用 [MIT 许可证](LICENSE)。分发软件副本或其中的重要部分时，请保留版权声明和许可声明。
