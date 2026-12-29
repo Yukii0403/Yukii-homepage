@@ -45,3 +45,9 @@ python -m pytest -q album_backend/tests
 ```
 
 测试使用临时数据目录。已有 Chromium 时可用环境变量 `ALBUM_TEST_EXECUTABLE` 指定可执行文件，或设置 `ALBUM_TEST_BROWSER=chrome` 使用已安装的 Chrome。
+
+## 许可证
+
+本仓库的代码、文档和随附的示例插图采用 [MIT 许可证](LICENSE)。分发软件副本或其中的重要部分时，请保留版权声明和许可声明。
+
+此授权不涵盖原站的个人文章、访客投稿或自行导入的音乐和照片。第三方依赖遵循各自的许可证。

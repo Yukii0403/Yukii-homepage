@@ -32,3 +32,9 @@ python -m pip install -r album_backend/requirements-test.txt
 python -m playwright install chromium
 python -m pytest -q album_backend/tests
 ```
+
+## License
+
+The code, documentation and sample illustrations in this repository are available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+This license does not cover personal posts from the live site, guest submissions, or music and photos you import. Third-party dependencies retain their own licenses.
