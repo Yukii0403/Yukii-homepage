@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190">
+  <defs>
+    <g id="body" stroke="#375780" stroke-width="3">
+      <ellipse cx="80" cy="129" rx="54" ry="49" fill="#eff8ff"/>
+      <circle cx="80" cy="70" r="42" fill="white"/>
+      <path d="M40 60Q60 -18 115 43L129 54Z" fill="#b84448"/>
+      <circle cx="57" cy="21" r="11" fill="white"/>
+      <path d="M35 95Q79 107 125 95L129 110Q83 124 32 110Z" fill="#b84448"/>
+      <circle cx="80" cy="133" r="3"/><circle cx="80" cy="151" r="3"/>
+    </g>
+    <g id="profile"><use href="#body"/><circle cx="100" cy="69" r="4"/><path d="M110 75 143 82 110 87Z" fill="#ef9636"/></g>
+  </defs>
+  <use href="#profile"/><use href="#body" x="160"/><circle cx="222" cy="72" r="4"/><circle cx="258" cy="72" r="4"/>
+  <path d="M234 75 246 75 240 88Z" fill="#ef9636"/><use href="#profile" transform="translate(480 0) scale(-1 1)"/><use href="#body" x="480"/>
+</svg>

@@ -1,0 +1,209 @@
+/* Blog */
+body.blog {
+    --color-text: #233955;
+    --color-accent: #315f8b;
+    --book: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+    background: #f8fbff;
+}
+
+.blog > header { justify-content: flex-end }
+
+.blog .page {
+    display: block;
+    flex: none;
+    margin: 14px auto 36px;
+    width: min(91%, 816px);
+    padding: 0;
+}
+
+.station {
+    aspect-ratio: 3.25;
+    padding: 1% 0 0 2.6%;
+    background: linear-gradient(125deg, #0b1b40cb, transparent 43%),
+        #465268 url("assets/train.svg") center 54% / cover;
+    border-radius: 4px;
+    margin-bottom: 9px;
+}
+.station img {
+    display: block;
+    width: 18%;
+    filter: drop-shadow(0 1px 3px #0c2447a6);
+    height: auto;
+    aspect-ratio: 2;
+}
+
+.posts article + article { border-top: 1px solid #ccdaea }
+.posts .summary {
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr);
+    gap: 3.6%;
+    align-items: center;
+    padding: 24px 0;
+    overflow-wrap: anywhere;
+}
+.summary > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.88;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.summary > img.portrait { aspect-ratio: auto; max-width: 162px; justify-self: center }
+.summary time { font: italic 17px var(--serif); color: #557699; letter-spacing: .04em }
+.summary h2 { font: 700 23px/1.48 var(--book); margin: 6px 0; text-wrap: balance }
+.summary p { font-size: 16px; line-height: 1.75; color: #55657c; text-wrap: pretty }
+.summary:hover h2, .blog .back:hover { color: #116bcd }
+
+/* 文章地址可直接收藏，列表和正文使用同一份日期与标题。 */
+.blog .back, .prose { display: none }
+.page:has(.posts article:target) .station,
+.posts:has(article:target) article:not(:target),
+.posts article:target .summary > :first-child,
+.posts article:target .summary p { display: none }
+.blog .posts article:target { border: 0; scroll-margin-top: 130px }
+.posts article:target .summary {
+    display: block;
+    text-align: center;
+    padding: 14px 0 24px;
+    pointer-events: none;
+}
+.posts article:target h2 { font-size: clamp(25px, 4vw, 34px); margin-top: 12px }
+.posts article:target .prose, .posts:has(article:target) + .back {
+    display: block;
+    width: min(100%, 660px);
+    margin-inline: auto;
+}
+.prose { font: 18px/2 var(--book); overflow-wrap: anywhere }
+.prose > * { margin: 0 0 1.3em }
+.prose img { display: block; max-width: 100%; height: auto; margin-inline: auto }
+.prose pre { overflow: auto; font-size: .9em }
+.prose a { color: var(--color-accent); text-decoration: underline }
+.blog .back { padding-top: 16px; border-top: 1px solid #ccdaea; color: var(--color-accent); font: italic 19px var(--serif) }
+
+@media (max-width: 740px) {
+    .blog .page { margin: 12px auto 4px }
+    .station { aspect-ratio: 2.55; margin-bottom: 3px; background-position: center 42% }
+    .station img { width: 23% }
+    .posts .summary { grid-template-columns: 30% minmax(0, 1fr); gap: 4%; padding: 20px 0 }
+    .summary > img { aspect-ratio: 1.15 }
+    .summary time { font-size: 14px }
+    .summary h2 { font-size: 17px; margin: 5px 0 }
+    .summary p { font-size: 14px; line-height: 1.65 }
+    .prose { font-size: 16px }
+}
+
+/* Shared by the photo wall, Decorate and Blog. Reserve the full 840px wall. */
+.scraps {
+    --print: min(220px, 27svh, calc(34vw - 286px));
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    display: grid;
+    grid-template-columns: 1fr min(840px, 100%) 1fr;
+    justify-items: center;
+    align-items: center;
+    padding-top: 9svh;
+    font-size: var(--print);
+}
+
+.scraps span {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    box-shadow: 0 .018em .032em #30224722, 0 .06em .13em #3c324412;
+    background-color: #fffefa;
+}
+
+.scraps .enoz {
+    width: 1.06em;
+    aspect-ratio: 1007 / 2048;
+    background: url("assets/violin.svg") center / contain no-repeat;
+    transform: rotate(-4deg) translateY(-7%);
+}
+
+.prints {
+    grid-column: 3;
+    display: grid;
+    gap: .085em;
+}
+
+.prints span {
+    width: .92em;
+    padding: .043em .043em .126em;
+    border-radius: .008em;
+}
+
+.prints span::before {
+    content: "";
+    display: block;
+    aspect-ratio: 5 / 4;
+    background: var(--photo) center / cover no-repeat;
+    filter: saturate(.84) contrast(.94) brightness(1.05);
+}
+
+.prints .paella {
+    --photo: url("assets/letter.svg");
+    transform: translateX(-5%) rotate(5deg);
+}
+
+.prints .quesadilla {
+    --photo: url("assets/train.svg");
+    transform: translateX(6%) rotate(-5deg);
+}
+
+.prints .quesadilla::before { background-position: 40% 43%; background-size: 142% }
+.prints .mango {
+    --photo: url("assets/plaza.svg");
+    transform: translateX(-4%) rotate(3deg);
+}
+.prints .mango::before { background-position: 50% 12%; background-size: 120% }
+
+/* Small strips of torn translucent tape, independent of each photo. */
+.enoz::before, .enoz::after, .prints span::after {
+    content: "";
+    position: absolute;
+    width: .36em;
+    height: .094em;
+    top: -.04em;
+    left: calc(50% - .18em);
+    transform: rotate(-6deg);
+    background: repeating-linear-gradient(120deg, #fff5 0 .017em, transparent .017em .04em),
+                var(--tape, #f2c6c8df);
+    clip-path: polygon(0 0,100% 0,98% 24%,100% 50%,98% 77%,100% 100%,0 100%,2% 73%,0 51%,2% 24%);
+}
+
+.enoz::before { top: .022em; left: -.11em; transform: rotate(-36deg) }
+.enoz::after {
+    --tape: #bbcee6df;
+    inset: auto -.11em .032em auto;
+    transform: rotate(-38deg);
+}
+.paella::after { --tape: #f4dcabde }
+.prints .quesadilla::after { transform: rotate(8deg) }
+.prints .mango::after { --tape: #bbdcd6de; transform: rotate(-3deg) }
+
+/* With narrow margins, collect the four pictures below the content. */
+@media (max-width: 1079px), (max-height: 540px) {
+    .scraps {
+        position: static;
+        width: min(90vw, 550px);
+        margin: 28px auto 36px;
+        padding: 0;
+        font-size: min(22vw, 128px);
+        grid-template-columns: 18% 82%;
+    }
+    .scraps .enoz { width: .67em; transform: rotate(-5deg) }
+    .prints {
+        grid-column: 2;
+        display: flex;
+        align-items: center;
+        gap: .1em;
+    }
+    .prints .paella { transform: rotate(5deg) }
+    .prints .quesadilla { transform: translateY(.13em) rotate(-6deg) }
+    .prints .mango { transform: rotate(4deg) }
+    .enoz::before, .enoz::after { width: .28em; height: .07em }
+    #wall .scraps { margin-bottom: 0 }
+    #compose .journal { padding-bottom: 0 }
+}

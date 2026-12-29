@@ -1,0 +1,224 @@
+/* A shared page column. The plaza keeps its own header and scene. */
+html:has(dialog[open]) { overflow: hidden }
+body.wall > header { display: none }
+body.wall, .sheet {
+  --blue: #285b91;
+  --ice: #a6c8e7;
+  --red: #a51d37;
+  background: linear-gradient(90deg, #f3f8ff, #fff 26%, #fff 74%, #f3f8ff);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+dialog::backdrop { background: #fff }
+.journal {
+  color: #33313a;
+  width: min(91%, 760px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vh, 38px) 0 64px;
+  font: 17px/1.85 var(--serif);
+  overflow-wrap: anywhere;
+}
+#wall { max-width: 840px; width: min(91%, 840px) }
+.journal :focus-visible, .pick:focus-within { outline: 2px solid #508aca; outline-offset: 3px }
+.mast, .wall-tools, .month-head, .upload, .mast [role=navigation] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mast { justify-content: flex-end; padding-bottom: 11px; border-bottom: 1px solid #84b5e3 }
+/* Keep the page heading available to screen readers. */
+.mast h1 {
+  position: absolute;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mast [role=navigation] { gap: clamp(12px, 2.6vw, 34px); font-size: 19px; font-style: italic }
+.mast a { color: inherit; text-decoration: none }
+.mast a:hover, .mast [aria-current], .journal .back:hover { color: #116bcd }
+.journal .back { color: var(--blue); min-height: 46px; padding-inline: 0 }
+.divider { display: flex; align-items: center; gap: 12px; color: #80b6df; font-size: 22px }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--ice) }
+.wall-tools { border-bottom: 1px solid #e7eff6; margin-bottom: 14px }
+#wall .decorate, #form h2 {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  color: var(--red);
+  font: italic 20px/1.3 var(--serif);
+}
+#wall .decorate { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #deb6bf }
+.journal .bell { width: 1.6em; height: 1.6em; filter: none }
+.month-head { flex-wrap: wrap; margin: 0 0 16px }
+.month-head h2, #meta { color: var(--blue); font: italic clamp(28px,4vw,36px)/1.3 var(--serif); margin: 0 }
+.month-head small { margin-left: .6em; color: #373a46; font-size: .65em; letter-spacing: .08em }
+.month-head h2::after, #meta::after, #meta::before {
+  content: "❄︎"; margin-inline: .7em; font: normal .62em serif; color: #79afdf;
+}
+#filters { display: flex; gap: 21px; color: #55535e; font: italic 16px/1.65 var(--serif) }
+#filters button { min-height: 38px }
+#filters button:hover, #filters [aria-pressed=true] {
+  color: #125ca9;
+  text-decoration: underline;
+  text-decoration-color: #7eb6ef;
+  text-underline-offset: 6px;
+}
+.empty-month { text-align: center; color: var(--blue) }
+#grid .divider { margin: 20px 0 3px }
+.pair { display: grid; grid-template-columns: 3fr 2fr; gap: 16px }
+.month > .entry, .month > .pair + .pair { margin-top: 28px }
+.entry { position: relative; min-width: 0 }
+.read, .read > img { width: 100%; display: block; text-align: left }
+.read > img { aspect-ratio: 16 / 9; object-fit: cover }
+.side .read > img { aspect-ratio: 1.52 }
+.read:hover { color: var(--blue) }
+.read:hover > img { filter: brightness(1.045) }
+.caption { display: block; padding: 0 3px }
+.byline { display: block; color: var(--blue); font: italic 15px/1.8 var(--serif); min-height: 30px; padding-top: 3px }
+.excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.65 }
+.entry:has(.flip) .byline { padding-right: 74px }
+.flip { display: flex; position: absolute; right: 0; top: 0; width: 100%; aspect-ratio: 16/9; align-items: flex-end; justify-content: flex-end; pointer-events: none }
+.side .flip { aspect-ratio: 1.52 }
+.flip button { transform: translateY(100%); pointer-events: auto; color: var(--blue); width: 36px; height: 32px; font-size: 19px }
+.flip button:hover { color: #007de0 }
+.quote .read { padding: 18px 10px 0 36px; position: relative; font-style: italic }
+.quote .read::before { content: "“"; position: absolute; top: 16px; left: 1px; font: italic 42px/1 Georgia,serif; color: #92bcdf }
+.quote .excerpt { -webkit-line-clamp: 5; white-space: pre-line }
+.month > .quote { width: min(100%, 530px); margin-inline: auto }
+.wide .read { display: grid; grid-template-columns: 61% 1fr; align-items: center; gap: 24px }
+.wide.reverse .read { grid-template-columns: 1fr 68% }
+.wide.reverse .read > img { order: 1 }
+.wide .read > img { aspect-ratio: 2.2 }
+.wide .mascot { display: block; width: min(80%,166px); max-height: 180px; object-fit: contain; margin: auto }
+.wide:has(.flip) .byline { padding-right: 0 }
+.wide .flip { position: static; aspect-ratio: auto; justify-content: start; padding-left: calc(61% + 24px) }
+.wide.reverse .flip { padding: 0 }
+.wide .flip button { transform: none }
+.autumn::after { content: ""; display: block; width: 34px; height: 32px; background: url("../assets/winter/holly.svg") center/contain no-repeat }
+
+/* All photos in a post are visible together. */
+#meta { text-align: center; margin: 18px 0 34px }
+#gallery, #choices {
+  --gap: clamp(6px, 1.2vw, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+#gallery button, .choice { width: calc((100% - 2 * var(--gap)) / 3 - .1px); min-width: 0 }
+#gallery:is([data-count="2"],[data-count="4"]) button { width: calc((100% - var(--gap)) / 2 - .1px) }
+#gallery button { cursor: zoom-in; border-radius: 4px; overflow: hidden }
+#gallery img, .choice img { width: 100%; aspect-ratio: 1; display: block; object-fit: cover }
+#gallery button:only-child { width: 100% }
+#gallery button:only-child img { aspect-ratio: auto; max-height: 80svh; object-fit: contain }
+#bodyText { white-space: pre-wrap; line-height: 2.15; margin: 32px 4px 0; letter-spacing: .045em }
+#signature { text-align: right; font: italic 21px var(--serif); color: var(--blue); margin: 10px 6px 20px }
+.violin { display: block; margin: 0 auto; width: min(37%,210px); mix-blend-mode: multiply }
+#zoom { background: #101726; color: white }
+#zoom[open] { display: grid; grid-template-rows: 56px minmax(0,1fr) 66px; justify-items: center; align-items: center }
+#zoom .back { color: white; justify-self: start; margin-left: 4vw }
+#zoom img { width: 100%; height: 100%; object-fit: contain }
+#zoom div button { width: 58px; height: 46px; font-size: 22px }
+#zoom span { font: italic 18px var(--serif) }
+
+/* Decorate */
+#form h2 { font-size: clamp(27px, 4vw, 36px); margin: 14px 0 28px }
+#err:empty, #choices:empty, #bodyText:empty { display: none }
+.choice { position: relative }
+.choice button:first-child { display: block; width: 100% }
+.choice img { aspect-ratio: 1.45 }
+.choice [aria-pressed=true] { outline: 2px solid #629ee1; outline-offset: 1px }
+.choice [aria-pressed=true]::after, .remove {
+  position: absolute; top: 0; background: #fffffff2; color: var(--blue);
+  width: 28px; height: 28px; font: 21px/28px var(--serif);
+}
+.choice [aria-pressed=true]::after { content: "✓"; left: 0 }
+.remove { right: 0 }
+.remove:hover { color: var(--red) }
+.upload { margin: 10px 0 0; flex-wrap: wrap; gap: 2px 16px }
+.pick { position: relative; display: block; color: #265b9c; padding: 5px 0; overflow: hidden }
+.pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.pick input::file-selector-button { cursor: pointer }
+.upload small { font-style: italic; color: #55677d }
+#err { color: var(--red); font-size: 15px }
+.letter { display: grid; align-items: center; grid-template-columns: 1fr 25%; gap: 10px 8%; margin: 32px 0 24px }
+.letter img {
+  grid-area: 1/2/3;
+  width: 100%;
+  height: auto;
+  transform: rotate(3deg);
+  border: 4px solid white;
+  border-radius: 6px;
+  box-shadow: 0 2px 9px #2c436826;
+}
+.letter label { display: grid; grid-template-columns: 3em 1fr; position: relative; align-items: center }
+.letter label:first-child { align-self: end }
+.date-row { display: flex; flex-wrap: wrap; align-self: start; gap: 0 12px }
+.date-row .when { flex: 1 1 205px }
+.date-row .clock { grid-template-columns: minmax(0, 1fr); flex: 0 0 132px; margin-left: auto }
+.owner-flake {
+  display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.22em;
+  margin-left: .32em; background: url("../assets/snowflake.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 2px #69b9ffad) drop-shadow(0 0 1px #2978b8);
+}
+#ownerMark { position: absolute; left: calc(3em + 46px); pointer-events: none }
+#nick:read-only { cursor: default }
+.letter input, #message {
+  width: 100%; min-width: 0; background: none; padding: 0 6px; border: 0; border-radius: 0;
+}
+.journal :is(input, textarea):focus { outline: none; box-shadow: 0 1px #4279bb }
+.letter input { height: 44px; border-bottom: 1px solid var(--ice); color: var(--blue); font-style: italic; font-size: 18px }
+.date-row .empty input:not(:focus) { color: transparent }
+.date-row .empty:not(:focus-within)::after { content: "发布时间"; position: absolute; left: 3.35em; color: #777985; font-style: italic; pointer-events: none }
+.date-row .clock.empty:not(:focus-within)::after { content: "时分（选填）"; left: 6px; font-size: 14px }
+#message {
+  display: block; padding: 0; margin-top: 4px; line-height: 2.5em; resize: vertical;
+  background: repeating-linear-gradient(transparent 0 calc(2.5em - 1px), var(--ice) calc(2.5em - 1px) 2.5em) local;
+}
+#save { display: flex; align-items: center; gap: 9px; color: var(--red); margin: 24px 0 20px auto; font: italic 21px/2 var(--serif); text-decoration: underline; text-underline-offset: 7px }
+#save svg { width: 32px }
+#save:disabled { cursor: default; opacity: .5 }
+#save:enabled:hover { color: #da1137 }
+
+@media(max-width: 650px) {
+  .journal { font-size: 16px }
+  .mast [role=navigation] { font-size: 16px }
+  .pair, .wide .read { display: block }
+  .side, .wide .caption { display: block; margin-top: 16px }
+  .wide .read > img { aspect-ratio: 16 / 9 }
+  .wide .mascot { display: none }
+  .wide .flip { padding: 0 }
+  .month-head { gap: 6px }
+  #filters { gap: 14px; font-size: 15px }
+  .month-head h2::after { display: none }
+  .letter { grid-template-columns: 1fr; margin-top: 22px }
+  .letter img {
+    grid-area: 1/1; width: min(42%, 140px); justify-self: center; margin-bottom: 8px;
+  }
+  .letter input { font-size: 16px }
+  #gallery button, .choice { width: calc((100% - var(--gap)) / 2 - .1px) }
+  #meta { font-size: clamp(20px, 5.9vw, 28px); margin: 12px 0 24px }
+  #bodyText { margin-top: 20px }
+  .choice img { aspect-ratio: 1.18 }
+}
+@media(max-width: 380px) {
+  .mast [role=navigation] { gap: 9px; font-size: 14px }
+  .month-head { flex-direction: column; align-items: start }
+}

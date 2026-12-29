@@ -1,0 +1,204 @@
+@import url("header.css");
+
+:root {
+    --paper: #fffcfa;
+    --color-text: #5f4943;
+    --color-accent: #974433;
+    --tea: #865535;
+    --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding-bottom: 48px;
+    color: var(--color-text);
+    background: var(--paper);
+    font-family: var(--ui);
+}
+a:focus-visible { outline: 2px solid var(--tea); outline-offset: 4px; }
+
+header { justify-content: flex-end; }
+header nav a { color: #583630; }
+
+/* 信纸和标题 */
+main {
+    position: relative;
+    width: min(620px, 100% - 32px);
+    margin: clamp(14px, 3vh, 36px) auto 0;
+}
+article {
+    background: white;
+    border: 1.5px solid #e6cdbe;
+    border-radius: 20px;
+    padding: 36px 52px 40px;
+}
+article h1 {
+    text-align: center;
+    margin: 0;
+    font: bold italic 38px/1.2 var(--serif);
+    color: var(--color-accent);
+}
+.hello {
+    text-align: center;
+    margin: 9px 0 28px;
+    color: var(--tea);
+    font-weight: 600;
+    font-size: 1.04rem;
+}
+
+/* 中文按标点换行。短书名和英文剧名尽量保持完整。 */
+.bio {
+    font-size: 1.0625rem;
+    line-height: 1.94;
+    line-break: strict;
+    overflow-wrap: anywhere;
+}
+.bio section + section { margin-top: 26px; }
+.bio h2 {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    margin: 0 0 10px;
+    font: bold 1.48rem/1.3 var(--serif);
+    letter-spacing: .01em;
+    color: var(--color-accent);
+}
+.bio h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ebdbd0;
+}
+.bio p { margin: 0; text-wrap: pretty; }
+.bio p + p { margin-top: .42em; }
+.bio p span, .bio i {
+    display: inline-block;
+    max-width: 100%;
+    text-wrap: balance;
+}
+.bio i { font: italic 1.07em var(--serif); }
+
+/* 联系方式两列对齐，窄屏改为上下排列。 */
+.contact {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .18em 1.6em;
+    margin: 0;
+    font-size: 1rem;
+}
+.contact dt { font-weight: 600; }
+.contact dd { margin: 0; }
+.contact a {
+    color: var(--tea);
+    text-underline-offset: .24em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #d9b69a;
+}
+.contact a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+/* 贴纸外框。裁切只作用于展示区域，原文件仍保留整张图。 */
+.stickers span {
+    position: absolute;
+    width: clamp(124px, 12.5vw, 174px);
+    border: 6px solid white;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px #5339490b, 0 2px 4px #55374712, 0 5px 15px #55374717;
+}
+.stickers img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 9px;
+}
+.windows {
+    top: 7%;
+    right: calc(100% - 22px);
+    transform: rotate(-8deg);
+    --tape: #c0ace7ed;
+    --icon: left;
+}
+.windows img { aspect-ratio: 1 / 1.12; object-position: 50% 15%; }
+.linux {
+    top: 34%;
+    left: calc(100% - 24px);
+    transform: rotate(7deg);
+    --tape: #faafabed;
+    --icon: center;
+}
+.linux img { aspect-ratio: 1 / 1.1; object-position: 50% 98%; }
+.chemistry {
+    bottom: 6%;
+    right: calc(100% - 20px);
+    transform: rotate(-5deg);
+    --tape: #9dd5dbed;
+    --icon: right;
+}
+.chemistry img { aspect-ratio: .93; object-position: left center; }
+
+/* 圆点纸胶带和三枚小图标 */
+.stickers span::before, .stickers span::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+.stickers span::before {
+    top: -9%;
+    left: 23%;
+    width: 54%;
+    aspect-ratio: 4;
+    background: radial-gradient(white 19%, transparent 22%) 0 0 / 10% 40% var(--tape);
+    transform: rotate(5deg);
+    clip-path: polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%);
+}
+.stickers .linux::before { transform: rotate(-11deg); }
+.stickers .chemistry::before { transform: rotate(9deg); }
+.stickers span::after {
+    width: 27%;
+    aspect-ratio: 1;
+    top: -7%;
+    left: -12%;
+    background: url("assets/memes/accents.svg") var(--icon) center / 300% 100% no-repeat;
+    filter: drop-shadow(0 2px 1px #53384826);
+}
+.stickers .linux::after { left: auto; right: -12%; transform: rotate(6deg); }
+
+/* 手机和平板 */
+@media (max-width: 928px) {
+    .stickers {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin-top: 32px;
+    }
+    .stickers span {
+        position: relative;
+        inset: auto;
+        width: 28%;
+        border-width: 4px;
+        border-radius: 10px;
+    }
+    .stickers img { border-radius: 6px; }
+    .stickers .linux::after { top: auto; bottom: -9%; right: -7%; }
+    .stickers .chemistry::after { left: auto; right: -8%; }
+}
+
+@media (max-width: 580px) {
+    main { margin-top: 10px; }
+    article { padding: 28px 6.2% 32px; }
+    article h1 { font-size: 32px; }
+    .hello { margin-bottom: 24px; }
+    .bio { font-size: 1rem; line-height: 1.88; }
+    .bio h2 { font-size: 1.33rem; }
+    .bio section:last-child p { font-size: .96rem; }
+    .bio section + section { margin-top: 24px; }
+    .contact { column-gap: 1em; font-size: .94rem; }
+}
+@media (max-width: 365px) {
+    .bio section:last-child p span, .bio section:first-child p:first-of-type span { display: inline; }
+    .bio section:last-child p, .bio section:first-child p:first-of-type { text-wrap: balance; }
+    .contact { grid-template-columns: 1fr; row-gap: 0; }
+    .contact dt:not(:first-child) { margin-top: .45em; }
+}

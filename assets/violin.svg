@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1247 1261">
+  <defs>
+    <linearGradient id="maple" x2=".7" y2="1">
+      <stop stop-color="#743121"/><stop offset=".22" stop-color="#dc7632"/><stop offset=".5" stop-color="#ffbc5f"/><stop offset=".8" stop-color="#bd5121"/><stop offset="1" stop-color="#6b201d"/>
+    </linearGradient>
+    <radialGradient id="disc"><stop stop-color="#374268"/><stop offset="1" stop-color="#182239"/></radialGradient>
+    <path id="sound" d="M-10 -97C18 -65 38 -105 14 -108S-10 -69 -61 -79C-88 -85 -78 -56 -55 -64"/>
+    <path id="wood" d="M-330 0C-330 -131 -188 -187 -91 -113Q-63 -96 -42 -117C-65 -59 49 -49 53 -107Q73 -80 118 -103C266 -153 275 153 118 103Q73 80 53 107C49 49 -65 59 -42 117Q-63 96 -91 113C-188 187 -330 131 -330 0Z"/>
+  </defs>
+  <g transform="translate(661 610)">
+    <circle r="458" fill="#fcf1dc" opacity=".6"/>
+    <circle r="432" fill="url(#disc)" stroke="#fae0b4" stroke-width="7"/>
+    <g fill="none" stroke="#a4afc8" opacity=".33">
+      <circle r="404"/><circle r="392"/><circle r="380"/><circle r="368"/><circle r="356"/>
+      <circle r="303"/><circle r="291"/><circle r="279"/><circle r="267"/>
+      <circle r="213"/><circle r="201"/><circle r="189"/>
+    </g>
+    <path fill="#fff" opacity=".085" d="M-385-157A416 416 0 0 1-184-373L184 373A416 416 0 0 1 385 157Z"/>
+    <circle r="156" fill="#b44f42" stroke="#e9ab72" stroke-width="6"/>
+    <g transform="rotate(-13) translate(-100 0)" stroke-linejoin="round">
+      <use href="#wood" fill="url(#maple)" stroke="#55241f" stroke-width="19"/>
+      <use href="#wood" fill="none" stroke="#f9c279" stroke-width="5"/>
+      <path d="M-329 0 -158 -33 -158 33Z" fill="#38232a"/>
+      <path d="M35 -32 539 -14V14L35 32Z" fill="#282330" stroke="#e1ac6d" stroke-width="5"/>
+      <path stroke="#3e2129" stroke-width="17" stroke-linecap="round" d="M451 0V-39M478 0V39M506 0V-39M533 0V39"/>
+      <path d="M416 -19H558V19H416Z" fill="url(#maple)"/>
+      <circle cx="568" r="35" fill="url(#maple)" stroke="#6f2720" stroke-width="6"/><circle cx="568" r="15" fill="#782f23"/>
+      <g stroke="#381f27" stroke-width="8" fill="none" stroke-linecap="round"><use href="#sound"/><use href="#sound" transform="scale(1 -1)"/></g>
+      <path stroke="#fff0be" stroke-width="14" d="M-63 -39V39"/>
+      <path d="M-170 -17 431 -8M-170 -6 431 -3M-170 6 431 3M-170 17 431 8" stroke="#ffeac6" stroke-width="2.6"/>
+    </g>
+    <g transform="rotate(43)" stroke-linecap="round"><path d="M-335 12Q0 35 350 12" stroke="#9d4828" stroke-width="13" fill="none"/><path d="M-326 44H350" stroke="#ffe5af" stroke-width="9"/><path d="M-330 30H-268M332 30H350" stroke="#40252b" stroke-width="33"/></g>
+    <text text-anchor="middle" fill="#ffebc7" y="316" font-size="31" letter-spacing="9" font-family="Georgia,serif">PLAY MUSIC</text>
+  </g>
+</svg>

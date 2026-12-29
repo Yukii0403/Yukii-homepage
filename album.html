@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukii · Album</title>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<script defer src="views.js" data-page="album"></script>
+<style>
+  * {
+    box-sizing: border-box
+  }
+
+  :root {
+    --wine: #9e303a;
+    --green: #204d41;
+    --brass: #99622d;
+    --ink: #4c3830;
+    --paper: #fffbf4;
+    --serif: Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', serif
+  }
+
+  [hidden] {
+    display: none !important
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fcf7ed;
+    font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif
+  }
+
+  button,
+  label {
+    cursor: pointer
+  }
+
+  button,
+  input,
+  textarea {
+    color: inherit;
+    font: inherit
+  }
+
+  button {
+    border: 0;
+    padding: 0;
+    background: none
+  }
+
+  button:focus-visible,
+  input:focus,
+  textarea:focus {
+    outline: 3px solid #c98b37;
+    outline-offset: 4px
+  }
+
+  header,
+  nav,
+  .brand,
+  .row,
+  .action {
+    display: flex;
+    align-items: center
+  }
+
+  header {
+    width: min(90%, 1260px);
+    margin: auto;
+    height: 92px;
+    justify-content: space-between
+  }
+
+  .brand img:first-child {
+    width: 118px
+  }
+
+  .brand img+img {
+    width: 55px;
+    margin-left: 5px
+  }
+
+  nav {
+    gap: clamp(18px, 3vw, 46px);
+    font-size: 16px
+  }
+
+  nav button {
+    padding: 8px 0
+  }
+
+  nav button:hover,
+  .text:hover {
+    color: var(--wine)
+  }
+
+  .action {
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 23px;
+    border-radius: 32px;
+    background: var(--wine);
+    color: #fff9ef;
+    box-shadow: inset 0 0 0 1px #762530, 0 3px 0 #6d1723;
+    transition: .2s
+  }
+
+  .action:hover {
+    background: #842734;
+    transform: translateY(-1px)
+  }
+
+  #feedback {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 24px;
+    background: #204d41;
+    color: white;
+    padding: 10px 18px;
+    text-align: center;
+    width: max-content;
+    max-width: 94%;
+    pointer-events: none
+  }
+
+  @media(max-width:900px) {
+    .intro {
+      padding-left: 0
+    }
+
+    h1 {
+      font-size: 6.3vw
+    }
+
+    .hints {
+      font-size: 14px
+    }
+
+  }
+
+  @media(max-width:740px), (max-aspect-ratio:4/5) {
+    header {
+      height: 68px
+    }
+
+    .brand img:first-child {
+      width: 85px
+    }
+
+    .brand img+img {
+      width: 38px
+    }
+
+    nav {
+      font-size: 14px;
+      gap: 16px
+    }
+
+    #main {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin-top: 8px
+    }
+
+    .intro {
+      display: contents
+    }
+
+    .kicker {
+      display: none
+    }
+
+    h1 {
+      font-size: clamp(30px, 8vw, 46px);
+      text-align: center;
+      margin: 7px 0 18px
+    }
+
+    h1 br {
+      display: none
+    }
+
+    #stage {
+      order: 1;
+      min-width: 0;
+      width: min(100%, 54svh);
+      margin: 0 auto 10px
+    }
+
+    .hints {
+      order: 2;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-align: center
+    }
+
+    .hints span {
+      margin: 0 3px
+    }
+
+    .hints br {
+      display: none
+    }
+
+    .hints span:nth-of-type(2) {
+      margin-left: 10px
+    }
+
+    .intro .action {
+      order: 3;
+      font-size: 14px;
+      padding: 7px 22px;
+      margin: 10px 0 28px
+    }
+
+  }
+
+  @media(prefers-reduced-motion:no-preference) {
+    #wall.enter > :not(.scraps) {
+      animation: appear .46s ease-out both
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.94)
+      }
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    * {
+      transition: none !important
+    }
+  }
+
+  body {
+    background: #111629;
+    --wine: #7b4049;
+    --green: #243d56
+  }
+
+  body.wall {
+    background: #f7f5f1
+  }
+
+  body:not(.wall) header {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    z-index: 3;
+    color: #fff4dc;
+    text-shadow: 0 1px 6px #080a18;
+    pointer-events: none
+  }
+
+  body:not(.wall) nav {
+    display: none
+  }
+
+  #main {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 0
+  }
+
+  #scene {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    aspect-ratio: 16 / 9;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    isolation: isolate
+  }
+
+  #scene>.layer {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    user-select: none
+  }
+
+  #scene { background: url("assets/plaza.svg") center / cover no-repeat }
+  #fir {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(48% 0, 57% 0, 60% 19%, 61% 40%, 64% 69%, 60% 73%, 39% 73%, 37% 61%, 40% 32%, 44% 19%)
+  }
+
+  #fir:focus-visible {
+    background: #fff2b225
+  }
+
+  #decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+  }
+
+  #decor button {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    pointer-events: auto;
+    border-radius: 50%;
+    width: max(3.1%, 32px);
+    aspect-ratio: 1
+  }
+
+  #decor .pin {
+    background: #fff8e7;
+    width: 4.45%;
+    aspect-ratio: 1.14;
+    rotate: var(--r);
+    box-shadow: 0 2px 7px #311b1570;
+    border-radius: 1px;
+    transition: scale .2s, rotate .2s
+  }
+
+  .pin img {
+    position: absolute;
+    width: 88%;
+    height: 77%;
+    top: 6%;
+    left: 6%;
+    object-fit: cover
+  }
+
+  .pin:before {
+    content: '';
+    position: absolute;
+    background: #d8ac65;
+    box-shadow: 1px 1px 2px #53341496;
+    width: 11%;
+    height: 23%;
+    left: 45%;
+    top: -13%;
+    z-index: 1
+  }
+
+  #decor .pin:hover,
+  #decor .pin:focus-visible {
+    rotate: 0deg;
+    scale: 1.65;
+    z-index: 2
+  }
+
+  #decor .pin b {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    font: clamp(14px, 2.55vh, 26px) Georgia;
+    color: #a7544b;
+  }
+
+  #main.enter {
+    animation: none
+  }
+
+  #feedback {
+    bottom: 105px
+  }
+
+  @media(min-aspect-ratio:16/9) {
+    #scene {
+      height: auto;
+      width: 100%;
+      top: auto;
+      bottom: 0;
+      transform: translateX(-50%)
+    }
+  }
+
+  @media(min-aspect-ratio:2/1) {
+    #scene {
+      width: 200vh;
+      width: 200dvh
+    }
+  }
+
+  @media(max-aspect-ratio:4/5) {
+    body:not(.wall) header {
+      display: none
+    }
+
+    #scene {
+      height: min(100%, 190vw);
+      top: 0;
+      left: 48%;
+      transform: translateX(-50%)
+    }
+
+    footer h1 {
+      font-size: 26px
+    }
+
+    .tools {
+      font-size: 14px;
+      gap: 24px
+    }
+
+    #feedback {
+      bottom: 150px
+    }
+  }
+
+  @media(max-height:530px) {
+    body:not(.wall) header {
+      display: none
+    }
+
+    .tools {
+      font-size: 13px
+    }
+
+    .tools [data-add] {
+      padding: 5px 10px
+    }
+
+    footer h1 {
+      font-size: 22px
+    }
+
+    #decor button.gem {
+      width: max(var(--dim), 24px)
+    }
+  }
+
+  :root {
+    --pine: #204d41;
+    --berry: #9a2538
+  }
+
+  body.wall {
+    background: #f8f6f0
+  }
+
+  .back {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--pine);
+    font: italic 19px Georgia;
+    padding: 8px 3px;
+    flex: none
+  }
+
+  .back::before {
+    content: "←";
+    font: 18px Georgia;
+    transition: translate .2s
+  }
+
+  .back:hover {
+    color: var(--berry)
+  }
+
+  .back:hover:before {
+    translate: -4px
+  }
+
+  .tools button.decorate {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border-radius: 32px;
+    padding: 6px 21px 7px 13px;
+    color: #fff4d8;
+    border: 1px solid #ffe2a0;
+    background: linear-gradient(165deg, #b63742, #8b172c 75%);
+    text-shadow: 0 1px 2px #640e1b;
+    box-shadow: 0 3px 10px #37061536, inset 0 0 0 3px #951831, inset 0 0 0 4px #ffdc8657;
+    font: italic 18px/1.18 Georgia, serif;
+    transition: transform .2s, filter .2s;
+    white-space: nowrap
+  }
+
+  .bell {
+    width: 32px;
+    height: 32px;
+    transform-origin: 50% 16%;
+    filter: drop-shadow(0 1px 2px #57051d70)
+  }
+
+  .tools .decorate:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.13)
+  }
+
+  @media(prefers-reduced-motion:no-preference) {
+
+    .decorate:hover .bell,
+    #save:hover .bell {
+      animation: ring .6s ease-in-out
+    }
+
+    @keyframes ring {
+      20% {
+        rotate: 21deg
+      }
+
+      50% {
+        rotate: -14deg
+      }
+
+      75% {
+        rotate: 8deg
+      }
+    }
+  }
+
+  #decor .gem {
+    width: max(var(--dim), 32px);
+    display: grid;
+    place-items: center;
+    outline: none
+  }
+
+  .gem svg {
+    position: absolute;
+    overflow: visible;
+    width: var(--rim);
+    height: var(--rim);
+    max-width: none;
+    opacity: 0;
+    scale: .88;
+    transition: opacity .2s, scale .28s ease-out;
+    filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--hue));
+    pointer-events: none
+  }
+
+  #decor .gem:hover svg,
+  #decor .gem:focus-visible svg {
+    opacity: 1;
+    scale: 1
+  }
+
+  #decor .gem:focus-visible {
+    outline: 1px dashed #ffffc6;
+    outline-offset: 3px
+  }
+
+  #decor .pin {
+    width: var(--pw);
+    background: linear-gradient(150deg, #fffdfa, #fff0d4);
+    box-shadow: 0 1px 2px #331d086e, 0 3px 6px #28112e52;
+    transition: transform .24s, scale .24s, rotate .24s, box-shadow .24s
+  }
+
+  #decor .pin::before {
+    background: linear-gradient(90deg, #82522c, #efc487 26%, #ffe3ae 49%, #bf854c 86%, #8b582d);
+    height: 24%;
+    width: 10%;
+    border-radius: 10%;
+    box-shadow: 1px 1px 2px #52351cac
+  }
+
+  #decor .pin.note {
+    width: calc(var(--pw) * .84);
+  }
+  #decor .pin.note b { inset: -10% }
+
+  #decor .pin::after {
+    content: "";
+    position: absolute;
+    width: 11%;
+    top: -4%;
+    height: 3%;
+    left: 44.5%;
+    background: #8e6f4d
+  }
+
+  #decor .pin:hover,
+  #decor .pin:focus-visible {
+    scale: 1.36;
+    transform: translateY(-6%);
+    box-shadow: 0 8px 14px #14081769, 0 0 8px #fff6c1b5
+  }
+
+  .pin.multi i {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: 3px 4px 0 -1px #fff6e3, 4px 5px 3px -1px #3c221599;
+    rotate: 4deg
+  }
+
+  @media(max-width:740px), (max-aspect-ratio:4/5) {
+    .tools {
+      gap: clamp(10px, 4vw, 24px)
+    }
+
+    .tools button.decorate {
+      font-size: 16px;
+      gap: 4px;
+      padding: 6px 15px 6px 9px
+    }
+
+    .bell {
+      width: 27px;
+      height: 27px
+    }
+
+  }
+
+  @media(max-width:365px) {
+    .tools {
+      font-size: 13px;
+      gap: 9px
+    }
+
+    #wall h2 {
+      font-size: 26px
+    }
+
+    .tools button.decorate {
+      font-size: 15px;
+      padding-right: 12px
+    }
+
+    .bell {
+      width: 24px;
+      height: 24px
+    }
+  }
+
+  @media(max-height:520px) {
+    .tools button.decorate {
+      font-size: 15px;
+      padding-block: 3px
+    }
+
+    .bell {
+      height: 26px;
+      width: 26px
+    }
+
+    footer {
+      padding-bottom: 9px
+    }
+
+    footer h1 {
+      font-size: 20px
+    }
+  }
+
+  #decor {
+    container-type: inline-size
+  }
+
+  @media(max-aspect-ratio:4/5) {
+    #scene::after {
+      content: "";
+      position: absolute;
+      inset: 87% 0 0;
+      pointer-events: none;
+      background: linear-gradient(transparent, #111629)
+    }
+  }
+
+  /* Album */
+  #feedback {
+    bottom: max(24px, env(safe-area-inset-bottom))
+  }
+
+  @media(max-aspect-ratio:4/5) {
+    #scene {
+      height: 100%;
+      top: 0
+    }
+
+    #scene::after {
+      display: none
+    }
+  }
+
+  @media(max-aspect-ratio:2/5) {
+    #scene {
+      height: 235vw;
+      top: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    #scene::after {
+      display: block;
+      inset: 0;
+      background: linear-gradient(#111629, transparent 6%, transparent 93%, #111629)
+    }
+  }
+
+  .plaza-home-link {
+    pointer-events: auto;
+    border-radius: 4px
+  }
+
+  .plaza-home-link:focus-visible {
+    outline: 2px solid #63b5ed;
+    outline-offset: 4px
+  }
+
+  body:not(.wall) header {
+    display: flex
+  }
+</style>
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="album-journal/journal.css?v=3">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="brass">
+      <stop stop-color="#b36823" />
+      <stop offset=".27" stop-color="#ffda74" />
+      <stop offset=".42" stop-color="#fff6be" />
+      <stop offset=".78" stop-color="#dc8626" />
+      <stop offset="1" stop-color="#ffdb72" />
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop stop-color="#fff" />
+      <stop offset=".24" stop-color="#fffde7" />
+      <stop offset=".56" stop-color="#fff8be" stop-opacity=".36" />
+      <stop offset=".86" stop-color="#fffef4" />
+      <stop offset="1" stop-color="#ffe9a7" />
+    </linearGradient>
+  </defs>
+</svg>
+<header>
+  <a class="brand plaza-home-link" href="index.html" aria-label="返回 Yukii 首页">
+    <img src="assets/yukii-snow.svg?v=3" alt="Yukii">
+    <img src="assets/snowflake.svg" alt="">
+  </a>
+  <nav><button class="back" id="home">back</button></nav>
+</header>
+<main id="main">
+  <div id="scene"><button id="fir" title="打开照片墙" aria-label="点树身，展开照片墙"></button>
+    <div id="decor"></div>
+  </div>
+</main>
+<main id="wall" class="journal" hidden>
+  <div class="wall-tools">
+    <button class="decorate" data-add><svg aria-hidden="true" viewBox="0 0 48 48" class="bell">
+        <g transform="rotate(-16 24 26)" stroke-linejoin="round">
+          <circle cx="24" cy="39" r="4.3" fill="#ffc652" stroke="#734223" />
+          <path d="M21 13C16 5 32 5 27 13" fill="none" stroke="#ffe3a0" stroke-width="2.2" />
+          <path d="M8 36C17 29 9 14 24 13S31 28 40 36Q24 43 8 36" fill="url(#brass)" stroke="#ffdf91" />
+          <path d="M12 32Q24 37 36 32" fill="none" stroke="#ac5620" stroke-width="1.4" />
+          <path d="M19 20Q17 22 17 27" fill="none" stroke="#fffbd6" stroke-linecap="round" stroke-width="2.4" />
+          <path d="M23 13Q16 2 8 7L10 12L8 16Q13 19 23 13M26 13Q36 0 41 6L39 10L41 13Q34 17 26 13" fill="#296451"
+            stroke="#87ab75" />
+          <path d="M11 10L23 13L37 9" fill="none" stroke="#c9cb83" />
+          <g fill="#e74443" stroke="#903735" stroke-width=".7">
+            <circle cx="25" cy="11" r="3.3" />
+            <circle cx="21" cy="14" r="3.4" />
+            <circle cx="28" cy="15" r="3.2" />
+          </g>
+          <circle cx="20" cy="13" r="1" fill="#ffd6a5" />
+          <circle cx="26.8" cy="14" r=".9" fill="#ffd6a5" />
+        </g>
+      </svg>decorate the tree</button>
+  </div>
+    <div id="filters" role="group" aria-label="按来源浏览"><button data-group="all" aria-pressed="true">全部</button><button
+        data-group="owner" aria-pressed="false">Yukii</button><button data-group="guest"
+        aria-pressed="false">访客</button></div>
+  <div id="grid"></div>
+  <div id="more" aria-hidden="true"></div>
+  <div class="scraps" aria-hidden="true">
+    <span class="enoz"></span>
+    <div class="prints"><span class="paella"></span><span class="quesadilla"></span><span class="mango"></span></div>
+  </div>
+</main>
+<template id="journal-head">
+ <div class="mast">
+  <h1>Album</h1>
+  <div role="navigation" aria-label="站内导航">
+   <a href="index.html">Home</a><a href="about.html">About</a>
+   <a href="blog.html">Blog</a><a href="album.html" aria-current="page">Album</a>
+  </div>
+ </div>
+</template>
+<dialog id="detail" class="sheet" aria-labelledby="meta">
+ <article class="journal">
+  <button type="button" class="back" id="back" autofocus>back</button>
+  <h2 id="meta"></h2>
+  <div id="gallery" role="group" aria-label="动态照片"></div>
+  <p id="bodyText"></p>
+  <p id="signature"></p>
+  <img class="violin" src="assets/violin.svg" alt="">
+  <div class="divider" aria-hidden="true">❄︎</div>
+ </article>
+</dialog>
+<dialog id="zoom" aria-label="查看大图">
+ <button type="button" class="back" autofocus>back</button>
+ <img alt="">
+ <div><button aria-label="上一张">←</button><span aria-live="polite"></span><button aria-label="下一张">→</button></div>
+</dialog>
+<dialog id="compose" class="sheet" aria-label="发布动态">
+ <form id="form" class="journal">
+  <button type="button" class="back" id="cancel" autofocus>back</button>
+  <h2>decorate the tree</h2>
+  <div id="choices"></div>
+  <div class="upload">
+   <label class="pick">＋ 添加照片<input id="file" aria-label="添加照片" type="file" multiple accept="image/png,image/jpeg,image/webp"></label>
+   <small>留言和照片会公开展示。最多 6 张，每张不超过 10 MB。</small>
+  </div>
+  <p role="alert" id="err"></p>
+  <div class="letter">
+   <label class="author">署名<input id="nick" maxlength="20" autocomplete="nickname"><span id="ownerMark" class="owner-flake" role="img" aria-label="站主" hidden></span></label>
+   <div class="date-row">
+    <label class="when empty">时间<input type="date" id="when" aria-label="日期" min="0001-01-01" max="9999-12-31"></label>
+    <label class="clock empty" hidden><input type="time" id="clock" aria-label="时分（选填）" step="60"></label>
+   </div>
+   <img src="assets/letter.svg" width="1706" height="1279" alt="">
+  </div>
+  <label>留言<textarea id="message" rows="4" maxlength="320"></textarea></label>
+  <button id="save" type="submit" disabled>
+   <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M2 13 30 3 18 28l-5-9-6 4 1-7Zm6 3L30 3 13 19m-6 4 4-6"/></svg>
+   发布 →
+  </button>
+  <div class="divider" aria-hidden="true">❄︎</div>
+ </form>
+  <div class="scraps" aria-hidden="true">
+    <span class="enoz"></span>
+    <div class="prints"><span class="paella"></span><span class="quesadilla"></span><span class="mango"></span></div>
+  </div>
+</dialog>
+<script src="inside.js"></script>
+<script src="album-journal/journal.js?v=2"></script>
+<div role="status" id="feedback" hidden></div>
+<script src="album-data.js"></script>
+<script>
+  const $ = s => document.getElementById(s);
+  let last = null, wall = false, opening = false, timer;
+  function feedback(message) {
+    clearTimeout(timer);
+    $('feedback').textContent = message;
+    $('feedback').hidden = false;
+    timer = setTimeout(() => $('feedback').hidden = true, 4000)
+  }
+  const node = (name, cls, text) => { const n = document.createElement(name); n.className = cls; if (text) n.textContent = text; return n };
+  function random() { view(null) }
+  function setpos(el, x, y) { el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%') }
+  function cover(p) {
+    const img = node('img', ''); img.alt = ''; img.draggable = false;
+    img.src = p.preview; return img
+  }
+  Journal.init();
+  async function view(summary) {
+    if (opening) return;
+    opening = true;
+    let p;
+    try {
+      p = summary ? await Album.get(summary.id) : await Album.random(last);
+    } catch (error) { feedback(error.message); return }
+    finally { opening = false }
+    if (!p) { switchTo(true); return }
+    if ($('compose').open) return;
+    last = p.id;
+    Journal.view(p);
+  }
+  $('back').onclick = () => $('detail').close();
+  $('cancel').onclick = () => $('compose').close();
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+    if (e.target === d && !(d === $('compose') && busy)) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close() }
+  }));
+  let filter = 'all';
+  function switchTo(show) {
+    wall = show; document.body.classList.toggle('wall', show);
+    $('main').hidden = show; $('wall').hidden = !show;
+    const el = show ? $('wall') : $('main');
+    el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    window.scrollTo(0, 0);
+    if (show) drawWall()
+  }
+  $('home').onclick = () => switchTo(false);
+  $('fir').onclick = () => switchTo(true);
+  $('filters').onclick = e => {
+    if (!e.target.dataset.group) return;
+    filter = e.target.dataset.group; drawWall()
+  };
+  let wallVersion = 0;
+  const more = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) nextPage()
+  }, { rootMargin: '400px' });
+  let nextPage = () => {};
+  function drawWall() {
+    const version = ++wallVersion;
+    more.disconnect();
+    // Keep the filters available while loading, including after an empty or failed request.
+    $('grid').before($('filters'));
+    $('grid').replaceChildren();
+    for (const b of $('filters').children) b.setAttribute('aria-pressed', String(filter === b.dataset.group));
+    const posts = [], seen = new Set();
+    let cursor = '', loading = false;
+    nextPage = async () => {
+      if (loading || cursor === null || version !== wallVersion || !wall) return;
+      loading = true; more.disconnect();
+      try {
+        const result = await Album.list(filter, cursor);
+        if (version !== wallVersion) return;
+        cursor = result.nextCursor;
+        for (const post of result.items) {
+          if (seen.has(post.id)) continue;
+          seen.add(post.id);
+          posts.push(post);
+        }
+        if (posts.length) Journal.wall(posts, view, cover);
+        else $('grid').textContent = filter === 'all' ? '相册里还没有动态。' : '这一组还没有动态。';
+        if (cursor) more.observe($('more'))
+      } catch (error) {
+        if (version !== wallVersion) return;
+        if (!$('grid').childElementCount) $('grid').textContent = error.message;
+        else feedback(error.message)
+      } finally { loading = false }
+    };
+    nextPage()
+  }
+  // Pin positions use the 1280 × 720 illustration's coordinate system.
+  const anchors = [[677, 175, 57, 6], [594, 248, 61, -8], [693, 340, 59, 7], [636, 431, 55, -5], [621, 98, 49, -6], [747, 272, 51, 8]];
+  const gems = [
+    [689, 58, 30, 'star', -8], [719, 61, 29, 'star', 5], [610, 154, 23, 'aqua'], [653, 240, 25, 'aqua'],
+    [553, 337, 24, 'aqua'], [623, 367, 24, 'pink'], [741, 370, 29, 'star', -6],
+    [524, 378, 21, 'aqua'], [567, 386, 19, 'aqua'], [580, 427, 27, 'star', 10], [726, 462, 23, 'aqua']
+  ];
+  function pin(x, y, label, fn) {
+    const b = node('button', ''); setpos(b, x / 12.8, y / 7.2); b.setAttribute('aria-label', label); b.onclick = fn;
+    $('decor').append(b); return b
+  }
+  function jewel([x, y, d, kind, angle], i) {
+    const el = pin(x, y, '随机打开一条动态 ' + (i + 1), random);
+    el.className = 'gem';
+    el.style.setProperty('--dim', (d + 9) / 12.8 + '%');
+    el.style.setProperty('--hue', kind === 'star' ? '#ffde73' : kind === 'pink' ? '#ff82b9' : '#80ffff');
+    const shape = kind === 'star'
+      ? '<path transform="rotate(' + angle + ' 20 20)" d="M20 2L25.6 13.8 38.5 15.5 29 24.5 31.6 37.5 20 31.3 8.4 37.5 11 24.5 1.5 15.5 14.4 13.8Z"/>'
+      : '<circle cx="20" cy="20" r="17.2"/><path d="M6 16Q8 9 15 6" stroke="white" stroke-width="1.6"/>';
+    el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="url(#shine)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">' + shape + '</svg>';
+    el.style.setProperty('--rim', d / 12.8 + 'cqw')
+  }
+  function render(featured) {
+    $('decor').replaceChildren();
+    gems.forEach(jewel);
+    anchors.forEach(([x, y, w, r], i) => {
+      const p = featured[i]; if (!p) return;
+      const el = pin(x, y, (p.photos.length ? '照片' : '留言') + ' · ' + p.by + ' · ' + p.date, () => view(p));
+      el.className = p.photos.length ? 'pin' : 'pin note'; el.style.setProperty('--r', r + 'deg'); el.style.setProperty('--pw', w / 12.8 + '%');
+      if (p.photos.length > 1) { el.classList.add('multi'); el.append(node('i', '')) }
+      el.append(p.photos.length ? cover(p) : node('b', '', '✉'));
+    });
+  }
+  let treeVersion = 0;
+  async function refreshTree(saved) {
+    const version = ++treeVersion;
+    try {
+      const featured = await Album.tree();
+      if (version === treeVersion) render(featured)
+    } catch (error) {
+      if (version === treeVersion && saved) feedback('已发布，广场刷新失败，请稍后刷新。')
+    }
+  }
+  render([]);
+  refreshTree();
+  let picked = [], selected = 0, busy = false;
+  const issue = msg => $('err').textContent = msg;
+  let owner = false, sessionVersion = 0;
+  async function checkSession() {
+    const version = ++sessionVersion;
+    try {
+      const session = await Album.session();
+      if (version !== sessionVersion || !$('compose').open || busy) return;
+      owner = session.owner === true;
+      $('ownerMark').hidden = !owner;
+      $('nick').readOnly = owner;
+      if (owner) $('nick').value = 'Yukii';
+    } catch { /* The server also checks the expected identity on each submission. */ }
+  }
+  function syncForm() {
+    const time = $('when');
+    time.parentElement.classList.toggle('empty', !time.value && !time.validity.badInput);
+    const clock = $('clock');
+    if (!time.value) clock.value = '';
+    clock.parentElement.hidden = !time.value;
+    clock.parentElement.classList.toggle('empty', !clock.value && !clock.validity.badInput);
+    $('save').disabled = busy || (!$('message').value.trim() && !picked.length);
+  }
+  $('message').addEventListener('input', syncForm);
+  $('when').addEventListener('input', syncForm);
+  $('when').addEventListener('change', syncForm);
+  $('clock').addEventListener('input', syncForm);
+  $('clock').addEventListener('change', syncForm);
+  function drawPicks() {
+    $('choices').replaceChildren();
+    syncForm();
+    picked.forEach((part, i) => {
+      const item = node('div', 'choice'), select = node('button', ''), del = node('button', 'remove', '×');
+      select.type = del.type = 'button';
+      select.title = '设为封面'; select.setAttribute('aria-label', '将第 ' + (i + 1) + ' 张设为封面'); select.setAttribute('aria-pressed', String(selected === i));
+      const img = node('img', ''); img.alt = ''; img.src = part.url; select.append(img);
+      del.setAttribute('aria-label', '移除第 ' + (i + 1) + ' 张');
+      select.onclick = () => { if (busy) return; selected = i; drawPicks(); $('choices').children[i].firstChild.focus({ preventScroll: true }) };
+      del.onclick = () => {
+        if (busy) return;
+        URL.revokeObjectURL(part.url); picked.splice(i, 1);
+        if (i === selected) selected = 0; else if (i < selected) selected--;
+        issue(''); drawPicks()
+      };
+      item.append(select, del); $('choices').append(item)
+    })
+  }
+  $('file').onchange = () => {
+    const files = Array.from($('file').files); $('file').value = '';
+    if (busy || !files.length) return;
+    issue('');
+    if (files.length + picked.length > 6) { issue(picked.length === 6 ? '已经选满 6 张了，移除一张就可以换图。' : '每条最多 6 张。这次没有添加，还可以选 ' + (6 - picked.length) + ' 张。'); return }
+    if (files.some(f => !['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 10 * 1024 * 1024)) {
+      issue('请选择每张不超过 10 MB 的 JPG、PNG 或 WebP。'); return
+    }
+    files.forEach(file => picked.push({ file, url: URL.createObjectURL(file) })); drawPicks()
+  };
+  function clearPicks() {
+    Album.discard();
+    ++sessionVersion;
+    owner = false;
+    $('ownerMark').hidden = true;
+    $('nick').readOnly = false;
+    for (const f of picked) URL.revokeObjectURL(f.url);
+    picked = []; selected = 0; $('form').reset(); drawPicks(); issue('')
+  }
+  $('compose').onclose = () => { if (!busy) clearPicks() };
+  $('compose').oncancel = e => { if (busy) e.preventDefault() };
+  function decorate() {
+    if (busy) return;
+    clearPicks();
+    $('compose').showModal();
+    $('compose').scrollTop = 0;
+    checkSession();
+  }
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = decorate);
+  if (location.hash === '#decorate') {
+    history.replaceState(null, '', location.pathname + location.search);
+    decorate();
+  }
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    if (busy) return;
+    issue('');
+    const text = $('message').value;
+    if (!text.trim() && !picked.length) { issue('写一句话，或选一张照片吧。'); return }
+    if (picked.length > 6) { issue('每条最多 6 张。'); return }
+    busy = true;
+    const controls = Array.from($('form').elements).filter(el => !el.disabled);
+    controls.forEach(el => el.disabled = true);
+    try {
+      const when = $('when').value + ($('clock').value ? 'T' + $('clock').value : '');
+      await Album.publish({ by: $('nick').value, text, when, owner,
+        files: picked.map(part => part.file), coverIndex: selected });
+      filter = 'all'; switchTo(false);
+      $('compose').close();
+      feedback('已发布'); refreshTree(true)
+    } catch (error) { issue(error.message); checkSession() } finally {
+      busy = false; controls.forEach(el => el.disabled = false); syncForm(); if (!$('compose').open) clearPicks()
+    }
+  };
+</script>
+
+</html>

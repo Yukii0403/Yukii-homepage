@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 128" fill="none">
+  <title>Yukii</title>
+  <defs>
+    <linearGradient id="ice" x1="0" x2="0" y1="31" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101655"/><stop offset=".38" stop-color="#193780"/>
+      <stop offset=".64" stop-color="#2262ac"/><stop offset=".95" stop-color="#3ac4df"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" x2="0" y1="30" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset=".64" stop-color="#fcfeff"/>
+      <stop offset="1" stop-color="#c9f1ff"/>
+    </linearGradient>
+    <radialGradient id="frost">
+      <stop stop-color="#d0faff"/><stop offset=".65" stop-color="#aeeeff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#c6f3ff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="arm" d="M0 0V-56 M-4-51 0-56 4-51 0-40Z M-9-44 0-35 9-44 M-15-38 0-23 15-38 M-14-29 0-15 14-29 M-5-11 0-16 5-11"/>
+    <g id="flake" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/>
+      <use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/>
+      <use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      <path d="M0-23 8-14 20-11.5 16 0 20 11.5 8 14 0 23-8 14-20 11.5-16 0-20-11.5-8-14Z"/>
+    </g>
+    <path id="spark" d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10" fill="#6fc5ef" stroke="white" stroke-width="1"/>
+    <path id="yukii" transform="translate(6 0) skewX(-6)" d="
+      M34 31H66V34Q57 34 61 41L76 65 90 42Q95 34 84 34V31H109V34Q102 34 96 44L78 71V87Q78 94 88 94V97H53V94Q64 94 64 87V71L45 41Q41 34 34 34Z
+      M96 53L114 51V82Q114 97 130 86V62Q130 56 124 56V53L142 51V85Q142 92 149 91V94L131 99V91Q125 99 115 99Q102 99 102 84V62Q102 56 96 56Z
+      M151 31L170 27V73L182 61Q189 54 179 54V51H205V54Q197 54 189 62L182 69 198 89Q202 94 206 94V97H181V94Q187 94 183 89L172 75 170 77V88Q170 94 176 94V97H151V94Q158 94 158 88V40Q158 34 151 34Z
+      M208 55L227 50V87Q227 94 234 94V97H208V94Q215 94 215 87V63Q215 57 208 58Z
+      M240 55L259 50V87Q259 94 266 94V97H240V94Q247 94 247 87V63Q247 57 240 58Z
+      M228 34A7 7 0 1 1 214 34A7 7 0 1 1 228 34Z
+      M260 34A7 7 0 1 1 246 34A7 7 0 1 1 260 34Z"/>
+    <!-- 共享同一组笔画，字母基线 y=97。 -->
+    <path id="ell" d="M0 31L19 27V87Q19 94 26 94V97H0V94Q7 94 7 87V40Q7 34 0 34Z"/>
+    <g id="album-letters" transform="translate(7 0) skewX(-6)">
+      <path fill-rule="evenodd" d="M29 97V94Q36 94 40 84L63 30H69L93 86Q96 94 103 94V97H70V94Q82 94 78 85L74 75H51L47 85Q43 94 55 94V97ZM53 70H72L62.5 47Z"/>
+      <use href="#ell" x="104"/>
+      <path fill-rule="evenodd" d="M130 31L149 27V57Q156 50 164 50C190 50 191 99 160 99Q151 99 144 95L138 99H137V41Q137 34 130 34ZM149 62V87C149 97 170 101 170 76C170 57 159 53 149 62Z"/>
+      <path d="M185 53L203 51V82Q203 97 219 86V62Q219 56 213 56V53L231 51V85Q231 92 238 91V94L220 99V91Q214 99 204 99Q191 99 191 84V62Q191 56 185 56Z"/>
+      <path d="M240 55L259 50V58Q276 42 286 58Q311 39 314 65V87Q314 94 321 94V97H296V94Q302 94 302 87V66Q302 51 287 63V87Q287 94 293 94V97H269V94Q275 94 275 87V66Q275 51 259 63V87Q259 94 266 94V97H240V94Q247 94 247 87V63Q247 57 240 58Z"/>
+    </g>
+    <g id="blog-letters" transform="translate(6 0) skewX(-6)">
+      <path fill-rule="evenodd" d="M34 31H66C97 31 100 55 78 61C106 65 100 97 68 97H34V94Q44 94 44 87V41Q44 34 34 34ZM58 36V59H64C82 59 83 36 65 36ZM58 64V89Q58 92 65 92C88 92 88 64 65 64Z"/>
+      <use href="#ell" x="99"/>
+      <path fill-rule="evenodd" d="M151 50C183 50 183 99 151 99C119 99 119 50 151 50ZM150 54C135 54 139 95 152 95C167 95 163 54 150 54Z"/>
+      <path fill-rule="evenodd" d="M212 53H228V59H219C225 76 211 83 195 81Q185 88 199 88H211C237 88 230 120 199 120C175 120 172 107 187 100Q175 92 190 80C168 69 184 41 212 53ZM200 54C188 54 191 78 201 78C213 78 210 54 200 54ZM191 102C176 117 217 121 218 108Q219 102 207 102Z"/>
+    </g>
+    <filter id="glow" x="-20%" y="-35%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.3" flood-color="#255496" flood-opacity=".38"/>
+    </filter>
+    <g id="crystals">
+      <use href="#flake" transform="translate(32 74) rotate(-14) scale(.51)" stroke="#62b9e2" stroke-width="4" opacity=".8"/>
+      <use href="#spark" transform="translate(19 32)"/>
+      <use href="#spark" transform="translate(89 103) scale(.72)"/>
+    </g>
+    <g id="tip">
+      <use href="#flake" transform="translate(0 21) rotate(15) scale(.36)" stroke="#55adde" stroke-width="5"/>
+      <use href="#spark" transform="translate(-70 25) scale(.82)"/>
+      <use href="#spark" transform="translate(7 80) scale(1.18)"/>
+    </g>
+    <g id="center">
+      <ellipse rx="137" ry="63" fill="url(#frost)"/>
+      <use href="#flake" transform="rotate(8) scale(1.07)" stroke="#80d2ec" stroke-width="2.6" opacity=".62"/>
+    </g>
+  </defs>
+  <!-- 默认视图为 Yukii，另两个字标用 #album 和 #blog 引用。 -->
+  <view id="album" viewBox="0 160 348 128"/>
+  <view id="blog" viewBox="0 320 256 128"/>
+  <g transform="translate(0 0)">
+    <use href="#center" x="145" y="64"/>
+    <use href="#crystals"/>
+    <use href="#tip" x="267"/>
+    <use href="#yukii" stroke="#fffdf5" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+    <use href="#yukii" fill="url(#ice)"/>
+  </g>
+  <g transform="translate(0 160)">
+    <use href="#center" x="174" y="64"/>
+    <use href="#crystals"/>
+    <use href="#tip" x="325"/>
+    <use href="#album-letters" stroke="#fffdf5" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+    <use href="#album-letters" fill="url(#ice)"/>
+  </g>
+  <g transform="translate(0 320)">
+    <use href="#flake" transform="translate(128 64) rotate(8) scale(1.07)" stroke="#d5f6ff" stroke-width="2.6" opacity=".46"/>
+    <use href="#crystals" style="filter: brightness(1.6)"/>
+    <use href="#tip" x="233" style="filter: brightness(1.6)"/>
+    <use href="#blog-letters" stroke="#325179" stroke-opacity=".68" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+    <use href="#blog-letters" fill="url(#snow)"/>
+  </g>
+</svg>

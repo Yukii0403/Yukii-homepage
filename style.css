@@ -1,0 +1,304 @@
+@import url("header.css");
+
+/* ① 全局颜色和尺寸 */
+:root {
+    --color-text: #30283e;
+    --color-secondary: #5d5067;
+    --color-accent: #89345e;
+    --color-background: #f8f1ec;
+    --color-card: rgb(255 253 255 / 68%);
+    --serif: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, h1, h2, p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible, summary:focus-visible {
+    outline: 3px solid #6c4675;
+    outline-offset: 4px;
+}
+
+/* ② 上方一层柔光让导航清晰，左侧的暖色渐变衬托卡片。 */
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    background-image:
+        linear-gradient(to bottom, #fff9f2ec, transparent 24%),
+        linear-gradient(95deg, #fff5eeeb, #fff2edd6 23%, #ffe9e786 44%, transparent 62%),
+        url("assets/dawn.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Home · 红茶与栗棕 */
+.home {
+    --color-text: #583630;
+    --color-secondary: #5f4943;
+    --color-accent: #974433;
+}
+.home .quote { color: var(--color-text); }
+.home .quote-credit { color: #5a3b34; }
+.home a:focus-visible { outline-color: var(--color-accent); }
+
+/* ③ 四页的页头统一在 header.css 调整。 */
+
+/* ④ 左侧内容居中，立绘贴着右下角。 */
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline-start: var(--page-padding);
+}
+
+.hero-content {
+    width: min(45%, 560px);
+    padding-block: 24px;
+}
+
+.character {
+    display: block;
+    align-self: flex-end;
+    width: min(53%, 83vh);
+    margin-right: 1.6vw;
+    height: auto;
+    filter: drop-shadow(-6px 8px 16px #491b3a20);
+}
+
+/* ⑤ 外层纵向排列，单张卡片内部横排。 */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.8vh, 20px);
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 26px);
+    padding: 8px;
+    padding-right: clamp(18px, 2vw, 32px);
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 86%);
+    background: var(--color-card);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 5px 20px #58284013, inset 0 0 1px white;
+    transition: transform .2s ease-out, background-color .2s, box-shadow .2s;
+}
+
+.card-cover {
+    width: 39%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #dfd2e3;
+    border-radius: 12px;
+}
+
+.card-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.card h2 {
+    font-size: clamp(21px, 2vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+}
+
+.card p {
+    margin-top: .24em;
+    font-size: clamp(14px, 1.2vw, 19px);
+    color: var(--color-secondary);
+}
+
+/* 两条边旋转成箭头。auto 外边距把箭头推到最右边。 */
+.arrow {
+    margin-left: auto;
+    width: .72em;
+    height: .72em;
+    flex-shrink: 0;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+    transition: transform .2s ease-out;
+}
+
+.quotation {
+    margin: 1.3rem 0 0;
+    text-align: center;
+}
+
+/* 署名单独占一行，不影响引言末尾的雪花。 */
+.quotation figcaption {
+    margin-top: .4em;
+    color: #4f394d;
+    font: 500 clamp(13px, .98vw, 16px)/1.5 system-ui, "Microsoft YaHei", sans-serif;
+    text-shadow: 0 0 5px #fff, 0 0 9px #fff;
+    text-wrap: balance;
+}
+
+.quotation figcaption::before {
+    content: "— ";
+}
+
+.quote {
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 95%;
+    text-align: center;
+    text-wrap: balance;
+    font: italic clamp(16px, 1.28vw, 21px)/1.5 var(--serif);
+    color: #49374e;
+    text-shadow: 0 1px 5px white;
+}
+
+.quote:lang(zh) {
+    font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+    font-style: normal;
+    letter-spacing: .04em;
+}
+
+/* 雪花的冰蓝轮廓衬出白色晶枝，两层投影分别负责近光和远光。 */
+.quote::after {
+    content: "";
+    display: inline-block;
+    width: 1.34em;
+    height: 1.34em;
+    vertical-align: -.33em;
+    margin-left: .34em;
+    background: center / contain no-repeat url("assets/snowflake.svg");
+    filter: drop-shadow(0 0 1px #3393ce)
+            drop-shadow(0 0 4px #96e5ff);
+}
+
+/* ⑥ 鼠标、键盘和触控反馈 */
+@media (hover: hover) {
+    .card:hover {
+        background-color: #fffdfdeb;
+        box-shadow: 0 10px 28px #531c3823;
+        transform: translateY(-3px);
+    }
+
+    .card:hover .arrow {
+        transform: translateX(4px) rotate(45deg);
+    }
+}
+
+.card:active {
+    transform: scale(.986);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .card, .quotation {
+        animation: appear .46s ease-out backwards;
+    }
+
+    .card:nth-child(2) { animation-delay: .08s; }
+    .card:nth-child(3) { animation-delay: .16s; }
+    .quotation { animation-delay: .24s; }
+
+    @keyframes appear {
+        from { opacity: 0; translate: 0 10px; }
+        to   { opacity: 1; translate: 0 0; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
+
+/* ⑦ 窄屏上先看插画，再看卡片。琴身下沿藏在卡片后的渐变里。 */
+@media (max-width: 960px) {
+    .hero-content { width: 50%; }
+    .character { width: 48%; }
+    .card-cover { width: 36%; }
+}
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+    body {
+        background-image:
+            linear-gradient(#fff7efed, transparent 23%),
+            url("assets/dawn.svg");
+        background-position: 42% center;
+    }
+
+    main {
+        flex-direction: column-reverse;
+        padding: 0;
+        justify-content: flex-start;
+    }
+
+    .character {
+        align-self: flex-end;
+        width: min(97%, 54svh);
+        height: auto;
+    }
+
+    .hero-content {
+        z-index: 1;
+        position: relative;
+        width: 100%;
+        margin-top: -68px;
+        padding: 28px var(--page-padding) 22px;
+        flex-grow: 1;
+        background: linear-gradient(transparent, #faebe6ed 68px, #fff7f3 100%);
+    }
+
+    .card-list {
+        max-width: 510px;
+        margin: auto;
+        gap: clamp(10px, 1.6svh, 18px);
+    }
+
+    .card {
+        padding: 6px 16px 6px 6px;
+        border-radius: 16px;
+        gap: 14px;
+    }
+
+    .card-cover { width: 38%; border-radius: 10px; }
+    .card h2 { font-size: 21px; }
+    .card p { font-size: 14px; }
+    .arrow { width: .6em; height: .6em; }
+    .quote { max-width: 34ch; }
+    .quotation { margin-top: 18px; }
+}
+
+
+/* 横屏手机与高度较小的窗口 */
+@media (min-width: 741px) and (max-height: 610px) {
+    .hero-content { padding-block: 10px; }
+    .card-cover { width: min(35%, 33vh); }
+    .card { padding-block: 5px; }
+    .card h2 { font-size: 19px; }
+    .card p { font-size: 14px; }
+    .card-list { gap: 8px; }
+    .quotation { margin-top: 12px; }
+}
+
+@media (max-width: 360px) {
+    .card { gap: 9px; padding-right: 12px; }
+    .card-cover { width: 34%; }
+    .card p { font-size: 13px; }
+    .card h2 { font-size: 19px; }
+    .quotation { margin-top: 14px; }
+}

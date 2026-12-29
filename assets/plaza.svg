@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122044"/><stop offset=".65" stop-color="#846e99"/><stop offset="1" stop-color="#fcdee3"/></linearGradient>
+    <linearGradient id="fir" x2=".92" y2=".55"><stop stop-color="#368783"/><stop offset="1" stop-color="#104451"/></linearGradient>
+    <pattern id="town" width="200" height="266" patternUnits="userSpaceOnUse">
+      <path d="M5 247V103L86 23 166 103V247Z" fill="#8a4e4c"/>
+      <path d="M122 42V7H142V71M-6 106 85 14 179 106" stroke="#e2e9fa" stroke-linejoin="round" fill="none" stroke-width="12"/>
+      <g fill="#ffdc94"><circle cx="85" cy="85" r="16"/><path d="M23 128h31v42H23zM74 128h31v42H74zM123 128h31v42h-31zM23 195h31v42H23zM123 195h31v42h-31z"/></g>
+      <path d="M71 244V196H105V244Z" fill="#402d42"/>
+    </pattern>
+    <pattern id="flakes" width="143" height="193" patternUnits="userSpaceOnUse" fill="white">
+      <circle cx="21" cy="124" r="2"/><circle cx="74" cy="32" r="1.6"/><circle cx="99" cy="87" r="3.1"/><circle cx="137" cy="178" r="1.6"/>
+    </pattern>
+    <g id="lamp"><path d="M0 0V161M-12 162H12" stroke="#27334e" stroke-width="9"/><path d="M-20-37H20L13 0H-13Z" fill="#ffdfa0" stroke="#27334e" stroke-width="6"/><path d="M0-60 26-39H-26Z" fill="#253354"/><circle cy="-15" r="41" fill="#ffd484" opacity=".15"/></g>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="951" cy="122" r="54" fill="#fff1cd"/>
+  <path d="M0 280 230 128 372 264 441 227 830 327 1115 172 1280 307V500H0Z" fill="#444b75"/>
+  <path fill="url(#town)" d="M0 266H1280V509H0Z"/>
+  <path fill="#c3d1e9" d="M0 493Q320 472 633 507T1280 492V720H0Z"/>
+  <path d="M0 609Q417 535 666 616T1280 578V720H0Z" fill="#e2eafa"/>
+  <ellipse cx="648" cy="544" rx="242" ry="34" fill="#93a7c6"/>
+  <use href="#lamp" x="367" y="375"/><use href="#lamp" x="914" y="364"/>
+  <path stroke="#663c36" stroke-width="55" d="M650 422V550"/>
+  <path d="M650 39 547 206 591 199 505 343 552 333 453 490Q648 553 847 490L752 333 792 343 703 199 751 206Z" fill="url(#fir)" stroke="#c3e0e5" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M590 146Q628 192 718 165M568 243Q673 314 736 259M537 354Q663 434 778 359M479 463Q632 535 824 473" fill="none" stroke="#ffc367" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M650 5 661 32 692 34 667 53 676 82 650 65 624 82 633 53 608 34 639 32Z" fill="#ffd177" stroke="#fff4cc" stroke-width="4"/>
+  <rect width="1280" height="720" fill="url(#flakes)" opacity=".84"/>
+</svg>

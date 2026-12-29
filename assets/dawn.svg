@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#869fc5"/><stop offset=".54" stop-color="#fbd2c3"/><stop offset=".7" stop-color="#ffecce"/><stop offset="1" stop-color="#adafcc"/>
+    </linearGradient>
+    <pattern id="snow" patternUnits="userSpaceOnUse" width="165" height="222" fill="#fff">
+      <circle cx="10" cy="30" r="2"/><circle cx="81" cy="50" r="1.2"/><circle cx="98" cy="138" r="3"/><circle cx="30" cy="172" r="1.6"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1440V900H0Z"/>
+  <circle cx="1034" cy="450" r="114" fill="#fff5df"/>
+  <path fill="#b7aec3" d="M0 568 420 450 814 605 914 535 1080 606 1260 478 1300 500 1440 408V900H0Z"/>
+  <path fill="#9398b6" d="M0 732 610 512 886 630 1050 708 1280 554 1440 541V900H0Z"/>
+  <path fill="#f6e6e3" d="M0 690Q400 535 1050 830L1440 651V900H0Z"/>
+  <path fill="url(#snow)" opacity=".83" d="M0 0H1440V900H0Z"/>
+</svg>

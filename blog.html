@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yukii · Blog</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+    <script defer src="views.js" data-page="blog"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css?v=5">
+</head>
+
+<body class="blog">
+    <header>
+        <nav aria-label="主导航">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html" aria-current="page">Blog</a>
+            <a href="album.html">Album</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1 class="station">
+            <img src="assets/yukii-snow.svg?v=3#blog" alt="Blog" width="256" height="128">
+        </h1>
+        <div class="posts">
+            <!-- Duplicate this article and change both the id and the matching href. -->
+            <article id="example">
+                <a class="summary" href="#example">
+                    <img src="assets/train.svg" alt="">
+                    <div>
+                        <time datetime="2000-01-01">2000.01.01</time>
+                        <h2>文章标题</h2>
+                        <p>摘要</p>
+                    </div>
+                </a>
+                <div class="prose">
+                    <p>正文</p>
+                </div>
+            </article>
+        </div>
+        <a class="back" href="blog.html">← back</a>
+    </main>
+    <script>
+        const posts = document.querySelector(".posts");
+        const date = post => post.querySelector("time").dateTime;
+        const entries = Array.from(posts.children);
+        entries.sort((a, b) => date(b).localeCompare(date(a)));
+        posts.append(...entries);
+    </script>
+    <div class="scraps" aria-hidden="true">
+        <span class="enoz"></span>
+        <div class="prints"><span class="paella"></span><span class="quesadilla"></span><span class="mango"></span></div>
+    </div>
+    <script src="inside.js"></script>
+</body>
+</html>

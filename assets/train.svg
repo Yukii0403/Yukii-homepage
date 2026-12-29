@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193659"/><stop offset=".75" stop-color="#89a7c1"/><stop offset="1" stop-color="#f9ddc6"/></linearGradient>
+    <pattern id="coach" width="225" height="148" patternUnits="userSpaceOnUse">
+      <rect width="223" height="148" rx="9" fill="#f6ead8"/><path stroke="#ba5846" stroke-width="24" d="M0 109H225"/>
+      <path stroke="#3c5470" stroke-width="6" fill="#ffe1a2" d="M14 22h51v46H14zM78 22h51v46H78zM142 22h51v46h-51z"/>
+    </pattern>
+    <pattern id="pines" width="58" height="120" patternUnits="userSpaceOnUse"><path fill="#2e4861" d="M26 0 8 58 18 52 0 110H58L35 50 45 56Z"/></pattern>
+  </defs>
+  <rect width="960" height="400" fill="url(#sky)"/>
+  <circle cx="716" cy="132" r="48" fill="#fff3cf"/>
+  <path d="M0 204 200 86 358 177 561 62 771 196 929 110 960 120V400H0Z" fill="#617a99"/>
+  <path fill="#d4e2ee" d="M450 125 561 62 662 127 558 97 531 111 511 106Z"/>
+  <path fill="url(#pines)" d="M0 120H960V240H0Z"/>
+  <path fill="#b4cadd" d="M0 224H960V400H0Z"/>
+  <g transform="translate(-65 181) scale(.72)">
+    <rect width="1126" height="148" rx="10" fill="#32475e"/><rect width="1126" height="136" fill="url(#coach)"/>
+    <path d="M1126 4h49q23 0 59 101v30H1126" fill="#c85243"/><path fill="#ffdf9a" d="M1140 22h44l21 47h-65Z"/>
+    <circle cx="1217" cy="109" r="9" fill="white"/>
+  </g>
+  <path d="M0 292H960M0 310H960" stroke="#516783" stroke-width="6"/>
+  <path d="M0 285Q360 385 960 300V400H0Z" fill="#eaf3fa"/>
+  <path stroke="#213957" stroke-width="9" d="M202 92V340M877 70V315"/>
+  <path stroke="#213957" fill="none" stroke-width="3" d="M-50 96Q72 145 202 115 532 166 877 95L960 102"/>
+</svg>

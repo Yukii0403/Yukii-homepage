@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yukii · Home</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+    <script defer src="views.js" data-page="home"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="quotes.js" defer></script>
+    <link rel="stylesheet" href="winter.css">
+    <script src="winter.js" defer></script>
+    <link rel="stylesheet" href="music.css">
+    <script defer src="playlist.js"></script>
+    <script defer src="music.js?v=2"></script>
+</head>
+
+<body class="home">
+    <header>
+        <h1><a class="logo" href="index.html"><img src="assets/yukii-snow.svg" alt="Yukii"></a></h1>
+        <div class="garland">
+            <div class="bulbs" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <a class="holly" href="#music" title="打开歌单" aria-label="打开歌单"></a>
+        </div>
+        <nav aria-label="主导航">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="album.html">Album</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-content">
+            <!-- 整张卡片都是链接，Tab 键也能选中它。 -->
+            <div class="card-list">
+                <a class="card" href="about.html">
+                    <img class="card-cover" src="assets/letter.svg" alt="">
+                    <div class="card-content">
+                        <h2>About</h2>
+                        <p>A little introduction</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true"></span>
+                </a>
+
+                <a class="card" href="blog.html">
+                    <img class="card-cover" src="assets/train.svg" alt="">
+                    <div class="card-content">
+                        <h2>Blog</h2>
+                        <p lang="la">Ad astra per aspera.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true"></span>
+                </a>
+
+                <a class="card" href="album.html">
+                    <img class="card-cover" src="assets/plaza.svg" alt="">
+                    <div class="card-content">
+                        <h2>Album</h2>
+                        <p lang="en">stars and flowers</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true"></span>
+                </a>
+            </div>
+            <figure class="quotation">
+                <blockquote class="quote" lang="en">Snow falls between the notes.</blockquote>
+                <figcaption class="quote-credit">Winter Plaza</figcaption>
+            </figure>
+        </div>
+
+        <div class="character">
+            <img src="assets/violin.svg" alt="小提琴" draggable="false">
+            <button id="violin" type="button" aria-label="随机播放音乐">
+                <svg viewBox="0 0 1247 1261" aria-hidden="true">
+                    <circle id="body-hit" cx="661" cy="610" r="432"/>
+                    <path id="strings" transform="translate(661 610) rotate(-13) translate(-100 0)" d="M-170 -17 431 -8M-170 -6 431 -3M-170 6 431 3M-170 17 431 8"/>
+                </svg>
+            </button>
+            <div class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i></div>
+        </div>
+
+    </main>
+    <div class="track">
+        <div class="runner">
+            <button class="padoru" type="button" aria-label="播放 冬日铃声" title="冬日铃声 ♪"></button>
+        </div>
+    </div>
+    <audio id="carol" preload="none"></audio>
+    <audio id="bgm" preload="none"></audio>
+    <dialog id="sheet" aria-labelledby="sheet-title">
+        <button id="close" aria-label="关闭">×</button>
+        <div class="sheet-head">
+            <svg viewBox="0 0 60 60" width="50" height="50" aria-hidden="true">
+                <circle cx="30" cy="30" r="29" fill="#673e35"/>
+                <g fill="none" stroke="#b3866c" stroke-width=".8"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="20"/><circle cx="30" cy="30" r="17"/></g>
+                <path fill="#fff3c8" opacity=".28" d="M30 30 6 15Q12 5 22 3zm0 0 24 15q-6 10-16 12z"/>
+                <circle cx="30" cy="30" r="12" fill="#dc9476"/><circle cx="30" cy="30" r="3" fill="#fff4e4"/>
+            </svg>
+            <div><h2 id="sheet-title" lang="en">Yukii’s Playlist</h2><p id="count"></p></div>
+        </div>
+        <div id="music" hidden>
+            <button id="now" aria-label="播放或暂停"><span class="disc"></span><span id="song"></span></button>
+            <div class="transport">
+                <button id="prev" aria-label="上一首" title="上一首"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3v14L6 10z"/></svg></button>
+                <button id="toggle" aria-label="播放"><svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg></button>
+                <button id="next" aria-label="下一首" title="下一首"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3v14l11-7z"/></svg></button>
+                <input id="seek" type="range" aria-label="播放进度" max="1000" value="0">
+                <span id="clock">0:00</span>
+                <button id="mute" aria-label="静音"><svg viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2z"/><path d="M14 7q3 3 0 6M16 4q6 6 0 12" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
+                <input id="volume" aria-label="音量" type="range" max="100" value="60">
+            </div>
+        </div>
+        <div class="actions">
+            <button id="shuffle" disabled>⇄　随机播放</button>
+            <button id="add">＋ 导入音乐 / LRC</button>
+        </div>
+        <p id="notice" role="status"></p>
+        <ol id="songs"></ol>
+        <label class="save"><input type="checkbox" id="remember" checked> 在此浏览器记住导入的音乐和歌词</label>
+        <button id="export" type="button">导出网站歌单</button>
+        <input id="picker" type="file" multiple accept="audio/*,.lrc,.mp3,.m4a,.ogg,.flac,.wav,.opus" hidden>
+    </dialog>
+    <div id="reading" hidden></div>
+</body>
+</html>

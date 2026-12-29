@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="moon" d="M30 7A18 18 0 1 0 41 30C25 35 16 16 30 7Z"/>
+    <path id="mark" d="M61 7 70 8 67 27 62 27Z M79 25 85 10 93 15 82 28Z M68 36a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M83 37a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/>
+    <path id="drop" d="M110 12Q94 30 111 32Q122 31 110 12Z M126 20Q112 39 126 40Q137 40 126 20Z M126 6Q118 17 127 16Q132 16 126 6Z"/>
+  </defs>
+  <g stroke="white" stroke-width="6" fill="white">
+    <use href="#moon"/><use href="#mark"/><use href="#drop"/>
+  </g>
+  <use href="#moon" stroke="#b88055" stroke-width="1.5" fill="#ffe48b"/>
+  <path d="M35 10Q35 17 42 18Q35 19 34 26Q33 19 27 18Q34 17 35 10Z" fill="#fff4ac" stroke="#af7f5e"/>
+  <use href="#mark" stroke="#a85556" stroke-width="1.6" fill="#ffad7c"/>
+  <use href="#drop" stroke="#549ab9" stroke-width="1.6" fill="#a7e6fe"/>
+  <path d="M106 24 108 20 M123 32 125 28" stroke="white" stroke-width="2.2"/>
+</svg>

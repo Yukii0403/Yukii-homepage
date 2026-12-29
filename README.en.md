@@ -1,0 +1,34 @@
+# Yukii Homepage ❄
+
+[中文](README.md) · [Album setup (中文)](ALBUM.md) · [API (中文)](ALBUM-API.md)
+
+Open `index.html` for a static tour. Click the record to import local music, browse the journal while a track plays, or tap the tree in Album to read a sample note. The frontend uses plain HTML, CSS and JavaScript.
+
+## Run with photo uploads
+
+Use Python 3.12 in the project root. On Windows, use `py` for the first command and activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r album_backend/requirements.txt
+python -m album_backend serve
+```
+
+Visit [the local homepage](http://127.0.0.1:8000/). The server initializes SQLite and stores photos under `.album-data/`. Guest posts are public. Owner sign-in stays disabled until you supply GitHub OAuth credentials and your numeric owner ID. Keep secrets and backups outside the web root. Serve the application through its backend to keep local data private.
+
+## Customize
+
+- Edit the placeholders in `about.html`. Duplicate the sample article in `blog.html`, matching its unique ID to its fragment link. Dates determine the reading order.
+- Change track names and seasonal effects in `playlist.js`. Import your own audio and timestamped LRC files via `index.html#music`. Local imports stay on your device.
+- Replace SVG illustrations in `assets/`. The plaza uses a 1280 × 720 coordinate system for clickable notes and ornaments.
+
+This standalone edition uses templates and vector artwork. It excludes personal posts, contact details, guest data, production settings, third-party character artwork and recorded songs.
+
+## Test
+
+```sh
+python -m pip install -r album_backend/requirements-test.txt
+python -m playwright install chromium
+python -m pytest -q album_backend/tests
+```
